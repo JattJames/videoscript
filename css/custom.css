@@ -1,0 +1,80 @@
+/* Tabs (YouTube Categories/Playlists) + content container */
+ul.shadetabs {
+	display: flex;
+	gap: 0.35rem;
+	list-style: none;
+	margin: 0 0 0.65rem;
+	padding: 0;
+	border-bottom: 0;
+}
+
+ul.shadetabs li {
+	display: block;
+	margin: 0;
+	padding: 0;
+	flex: 1 1 0;
+}
+
+ul.shadetabs li a {
+	display: block;
+	padding: 0.45rem 0.6rem;
+	margin: 0;
+	text-align: center;
+	text-decoration: none;
+	color: var(--vs-body-color, #333);
+	background: var(--vs-light, #f0f0f0);
+	border: 1px solid var(--vs-card-border, #ccc);
+	border-radius: 0.55rem;
+	font-size: 0.86rem;
+	font-weight: 600;
+}
+
+ul.shadetabs li a:hover {
+	background: var(--vs-card-bg, #e5e5e5);
+	color: var(--vs-primary, #000);
+}
+
+ul.shadetabs li a.selected {
+	background: var(--vs-primary, #5e72e4);
+	border-color: var(--vs-primary, #5e72e4);
+	color: #fff;
+	font-weight: 700;
+}
+
+#countrydivcontainer {
+	min-height: 80px;
+	border: 1px solid var(--vs-card-border, #ccc);
+	border-radius: 0.65rem;
+	padding: 0.4rem;
+	background: var(--vs-card-bg, #fff);
+	color: var(--vs-body-color, #333);
+}
+
+#countrydivcontainer.loading {
+	opacity: 0.7;
+}
+
+.vs-cat-list {
+	display: flex;
+	flex-direction: column;
+	gap: 0.15rem;
+	max-height: 22rem;
+	overflow-y: auto;
+	padding-right: 0.15rem;
+}
+
+.vs-cat-list a {
+	display: block;
+	padding: 0.42rem 0.65rem;
+	border-radius: 0.45rem;
+	color: var(--vs-body-color, #333);
+	text-decoration: none;
+	font-size: 0.9rem;
+	line-height: 1.3;
+}
+
+.vs-cat-list a:hover,
+.vs-cat-list a:focus-visible {
+	background: rgba(94, 114, 228, 0.14);
+	color: var(--vs-primary, #5e72e4);
+}
