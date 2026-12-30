@@ -235,7 +235,7 @@ CREATE TABLE `users` (
 -- ----------------------------
 -- Records of users
 -- ----------------------------
-INSERT INTO `users` VALUES ('gavy@jatt.com', 'admin', 'admin', '1', '1', '1');
+INSERT INTO `users` VALUES ('admin@example.com', 'admin', 'admin', '1', '1', '1');
 
 -- ----------------------------
 -- Table structure for websitesettings

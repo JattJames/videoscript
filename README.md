@@ -79,10 +79,11 @@ No CDN is required for the application CSS and JavaScript. Bootstrap, TinyMCE, a
    If a table or column already exists, skip the file that would create it again, or run the matching migration notes in `db/README_MIGRATION.md`.
 
 4. Create a ColdFusion datasource named `videos` that points at that database.
-5. Edit `Application.cfc`:
+5. Edit `Application.cfc` and set the datasource name, database user, and database password:
    - `Application.dsn`, `Application.dbUser`, and `Application.dbPass`
    - `request.dsn`, `request.user`, and `request.pass`
-   - `request.basePath`, `request.absoluteDIR`, and `request.absoluteURL` so they match your server and folder
+
+   The site URL and folder path are detected automatically.
 6. Open the site, then open `?reinit=1` once so the application picks up the new settings.
 7. Sign in as an administrator and add your API key.
 
@@ -113,6 +114,7 @@ Vimeo and Dailymotion credentials are saved on the same admin page. Only the sel
 
 `videos.sql` creates a starter administrator:
 
+- Email: `admin@example.com`
 - Username: `admin`
 - Password: `admin`
 

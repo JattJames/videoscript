@@ -54,9 +54,24 @@
   <cfif structkeyexists(url,'reinit')>
     <cfset onApplicationStart()>
   </cfif>   
-  <cfset request.basePath = "http://localhost:14000/videoscript-master/">
-  <cfset request.absoluteDIR='C:\ColdFusion2023\cfusion\wwwroot\videoscript-master'>
-  <cfset request.absoluteURL='/videoscript-master/'>
+  <cfset request.absoluteDIR = reReplace(getDirectoryFromPath(getCurrentTemplatePath()), "[\\/]+$", "")>
+  <cfset request.webRoot = replace(expandPath("/"), "\", "/", "all")>
+  <cfset request.appPath = replace(request.absoluteDIR, "\", "/", "all")>
+  <cfif right(request.webRoot, 1) NEQ "/">
+    <cfset request.webRoot = request.webRoot & "/">
+  </cfif>
+  <cfif left(lcase(request.appPath), len(request.webRoot)) EQ lcase(request.webRoot)>
+    <cfset request.absoluteURL = "/" & mid(request.appPath, len(request.webRoot) + 1, len(request.appPath))>
+  <cfelse>
+    <cfset request.absoluteURL = "/">
+  </cfif>
+  <cfif right(request.absoluteURL, 1) NEQ "/">
+    <cfset request.absoluteURL = request.absoluteURL & "/">
+  </cfif>
+  <cfset request.basePath = "http://" & cgi.http_host & request.absoluteURL>
+  <cfif cgi.https EQ "on" OR cgi.server_port_secure EQ 1>
+    <cfset request.basePath = "https://" & cgi.http_host & request.absoluteURL>
+  </cfif>
   <cfset request.cfcPath = "admin.com">
   <!--- jQuack-style asset manager: CSS/JS registered here, output via request.assets.renderHead() in layouts --->
   <cfset request.assets = createObject("component", "admin.com.Assets").init(baseURL=request.absoluteURL)>
